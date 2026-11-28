@@ -1,0 +1,10 @@
+{
+  "name": "crm-seat-and-load-plan",
+  "description": "TypeScript (Bun) CLI: seats, yearly price, record fit and API load time for Attio and HubSpot, from the published limits on the OneGTMLab comparison page.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

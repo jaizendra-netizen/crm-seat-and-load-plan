@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crm-seat-and-load-plan | OneGTMLab</title>
+<meta name="description" content="TypeScript (Bun) CLI: seats, yearly price, record fit and API load time for Attio and HubSpot, from the published limits on the OneGTMLab comparison page.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">crm-seat-and-load-plan</h1>
+<p dir="auto">A small TypeScript command-line tool (Bun, no dependencies) for the comparison<br>
+<a href="https://www.onegtmlab.dev/tool-directory/compare/attio-vs-hubspot">Attio vs HubSpot</a> in the OneGTMLab tool directory.<br>
+Give it a number of seats and records and it shows, plan by plan, whether the plan fits, the price for a year, and how long loading the records through the API takes.<br>
+The page was verified on 25 Oct 2026 and read again on 28 Nov 2026; where it is silent the tool prints "not stated".</p>
+<p dir="auto">What the page says, and what the tool does with it:</p>
+<ul dir="auto">
+<li><strong>Attio:</strong> Free (3 seats, 50,000 records, 3 objects), Plus ($35 a user a month annual, $44 monthly, up to 10 seats and 250,000 records),<br>
+Pro ($79 annual, $99 monthly, unlimited seats, 1,000,000 records, custom objects), Enterprise (custom quote). API on every plan.</li>
+<li><strong>HubSpot:</strong> Free tools (2 users, 1,000 contacts), Sales Hub Starter ($20 a seat list price), Professional ($90 annual, $100 monthly on a one-year commitment, plus $1,500 onboarding),<br>
+Enterprise ($150 annual only, plus $3,500 onboarding). Paid accounts hold up to 15 million contacts. The limited-time new-customer offer on Starter is not used.</li>
+<li><strong>Loading records:</strong> Attio has no batch endpoint, one record per call, 25 writes a second. HubSpot batch-writes 100 records per call, 100 calls per 10 seconds per app on Free and Starter and 190 on Professional and Enterprise;<br>
+250,000 calls a day on Free and Starter and 1,000,000 on Enterprise. For Professional the page gives two different daily figures, so the tool does not use one.</li>
+<li><strong>Duplicates:</strong> Attio rejects a create with an existing domain or email and a PUT upsert updates the match; HubSpot contacts dedupe on email, but companies created through the API are not deduplicated by domain.<br>
+The tool prints both notes under the table.</li>
+</ul>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bun run src/cli.ts --seats 4 --records 20000 --billing annual
+bun run src/cli.ts --seats 12 --records 300000 --billing monthly
+bun run src/cli.ts --seats 3 --records 900 --json</pre></div>
+<p dir="auto">Prices change; re-read the page before you rely on a figure. Records for HubSpot means contacts; for Attio, all records.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bun <span class="pl-c1">test</span></pre></div>
+<p dir="auto">The seat and record counts in <code class="notranslate">examples/</code> are made up for illustration. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/crm-seat-and-load-plan">github.com/jaizendra-netizen/crm-seat-and-load-plan</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
